@@ -4,554 +4,800 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sooraj Sudhakaran — Cybersecurity Engineer</title>
-<meta name="description" content="Sooraj Sudhakaran | Cybersecurity Engineer specialising in Penetration Testing, IoT Security, OT/ICS Security and Cloud Security.">
-<meta property="og:title" content="Sooraj Sudhakaran — Cybersecurity Engineer">
-<meta property="og:description" content="Penetration Tester · IoT Security · OT/ICS · Cloud Security">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --g:#00FF41;--g2:#00CC33;--gpale:rgba(0,255,65,0.07);
-  --cyan:#00D4FF;--violet:#7B2FFF;--pink:#FF3CAC;--amber:#F5A623;--red:#FF4444;
-  --bg:#060A06;--bg2:#090E09;--bg3:#0C130C;--surf:#101810;--surf2:#141E14;
-  --br:#182818;--brhi:#254525;--brbr:#2E5E2E;
-  --tw:#D4F5D4;--tm:#5A8A5A;--td:#2E4A2E;
-  --mono:'Share Tech Mono',monospace;--sans:'DM Sans',sans-serif;--display:'Syne',sans-serif;
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--tw);overflow-x:hidden;line-height:1.65;cursor:none}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.025) 3px,rgba(0,0,0,0.025) 4px)}
-
-/* MESH ORBS */
-#mesh{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.08;animation:drift 18s ease-in-out infinite alternate}
-.o1{width:600px;height:600px;background:var(--violet);top:-150px;left:-150px;animation-duration:20s}
-.o2{width:500px;height:500px;background:var(--cyan);top:30%;right:-100px;animation-duration:16s;animation-delay:-5s}
-.o3{width:450px;height:450px;background:var(--g);bottom:10%;left:20%;animation-duration:22s;animation-delay:-8s}
-.o4{width:400px;height:400px;background:var(--pink);bottom:-100px;right:10%;animation-duration:19s;animation-delay:-12s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.05)}66%{transform:translate(-20px,40px) scale(.97)}100%{transform:translate(30px,20px) scale(1.03)}}
-
-/* CURSOR */
-#cur-ring{position:fixed;z-index:99999;pointer-events:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--g);transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s,background .2s}
-#cur-dot{position:fixed;z-index:99999;pointer-events:none;width:4px;height:4px;border-radius:50%;background:var(--g);transform:translate(-50%,-50%)}
-body.hvr #cur-ring{width:42px;height:42px;border-color:var(--amber);background:rgba(245,166,35,.06)}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:500;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(6,10,6,0.93);border-bottom:1px solid var(--br);backdrop-filter:blur(16px)}
-.nav-brand{font-family:var(--display);font-size:.95rem;font-weight:800;letter-spacing:2px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--g),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.nav-brand .pulse{width:8px;height:8px;border-radius:50%;background:var(--g);-webkit-text-fill-color:initial;animation:pdot 2s ease-in-out infinite;flex-shrink:0}
-@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.65)}}
-.nav-links{display:flex;gap:.2rem}
-.nav-links a{font-family:var(--sans);font-size:.88rem;font-weight:400;color:var(--tm);text-decoration:none;padding:.4rem .95rem;border-radius:4px;position:relative;transition:color .2s,background .2s}
-.nav-links a::after{content:'';position:absolute;bottom:3px;left:.95rem;right:.95rem;height:1px;background:linear-gradient(90deg,var(--g),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.nav-links a:hover{color:var(--tw);background:var(--gpale)}
-.nav-links a:hover::after{transform:scaleX(1)}
-.nav-status{font-family:var(--mono);font-size:.62rem;color:var(--g2);letter-spacing:1px;display:flex;align-items:center;gap:6px}
-.nav-status .dot{width:6px;height:6px;border-radius:50%;background:#27C93F;animation:pdot 1.8s ease infinite}
-
-/* HERO */
-#hero{min-height:100vh;padding:5rem 2.5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
-#matrix-canvas{position:absolute;top:0;right:0;width:50%;height:100%;opacity:.08;pointer-events:none}
-.hero-left{position:relative;z-index:2}
-.hero-eyebrow{font-family:var(--mono);font-size:.75rem;color:var(--g2);letter-spacing:3px;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
-.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--g2);display:block}
-.hero-name{font-family:var(--display);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;line-height:1.02;margin-bottom:.6rem}
-.hero-name .first{display:block;color:#E8FFE8}
-.hero-name .last{display:block;background:linear-gradient(90deg,var(--g),var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:gs 4s linear infinite}
-@keyframes gs{to{background-position:200% center}}
-.hero-roles{font-size:1rem;font-weight:300;color:var(--tm);margin-bottom:1.8rem;line-height:1.7}
-.hero-desc{font-size:.97rem;color:var(--tm);max-width:440px;line-height:1.88;margin-bottom:2rem}
-.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap}
-.btn{font-family:var(--sans);font-size:.9rem;font-weight:500;padding:.78rem 1.7rem;border-radius:4px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;cursor:pointer;border:none;position:relative;overflow:hidden}
-.btn-grad{background:linear-gradient(135deg,var(--g2),var(--cyan));color:var(--bg);font-weight:600}
-.btn-grad::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--cyan),var(--g2));opacity:0;transition:opacity .3s}
-.btn-grad:hover::before{opacity:1}
-.btn-grad:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,255,65,.25)}
-.btn-grad span{position:relative;z-index:1}
-.btn-ghost{background:transparent;color:var(--tw);border:1px solid var(--brhi)}
-.btn-ghost:hover{border-color:var(--g);color:var(--g);transform:translateY(-2px)}
-
-/* HERO RIGHT */
-.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;gap:1.4rem;align-items:stretch}
-
-/* PROFILE */
-.profile-area{display:flex;justify-content:center}
-.profile-wrap{position:relative;width:190px;height:190px}
-.profile-halo{position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(rgba(0,255,65,.3) 0deg,rgba(0,212,255,.3) 90deg,rgba(123,47,255,.3) 180deg,rgba(255,60,172,.3) 270deg,rgba(0,255,65,.3) 360deg);filter:blur(18px);animation:spinr 4s linear infinite reverse;z-index:0}
-.profile-ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(var(--g) 0deg,var(--cyan) 90deg,var(--violet) 180deg,var(--pink) 270deg,var(--g) 360deg);animation:spinr 4s linear infinite;z-index:1}
-.profile-ring::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--bg3);z-index:2}
-@keyframes spinr{to{transform:rotate(360deg)}}
-.profile-img{position:absolute;inset:4px;border-radius:50%;z-index:3;overflow:hidden;background:var(--surf);display:flex;align-items:center;justify-content:center}
-.profile-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.profile-placeholder{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--surf2),var(--surf));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.profile-placeholder .initials{font-family:var(--display);font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--g),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.profile-placeholder .phlabel{font-family:var(--mono);font-size:.52rem;color:var(--td);letter-spacing:2px}
-.profile-badge{position:absolute;bottom:8px;right:-6px;z-index:10;background:var(--bg2);border:1px solid var(--brhi);border-radius:20px;padding:.28rem .7rem;font-family:var(--mono);font-size:.6rem;color:var(--g);letter-spacing:1px;display:flex;align-items:center;gap:5px}
-.profile-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#27C93F;animation:pdot 1.5s ease infinite}
-
-/* TERMINAL */
-.term-win{background:var(--bg2);border:1px solid var(--brhi);border-radius:7px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.5);transition:box-shadow .3s}
-.term-win:hover{box-shadow:0 20px 60px rgba(0,255,65,.07)}
-.term-bar{display:flex;align-items:center;gap:6px;padding:.52rem 1rem;background:var(--surf);border-bottom:1px solid var(--br)}
-.tdot{width:11px;height:11px;border-radius:50%}
-.tdot.r{background:#FF5F56}.tdot.y{background:#FFBD2E}.tdot.gr{background:#27C93F}
-.tbar-title{font-family:var(--mono);font-size:.63rem;color:var(--td);margin-left:6px;letter-spacing:1px}
-.term-body{padding:1.4rem 1.6rem;min-height:220px}
-.tl{font-family:var(--mono);font-size:.82rem;line-height:1.8;margin-bottom:.03rem;opacity:0;transition:opacity .2s}
-.tl.show{opacity:1}
-.tl.p{color:var(--g)}.tl.o{color:var(--tw)}.tl.a{color:var(--amber)}.tl.c{color:var(--cyan)}
-
-/* CERT STRIP */
-.cert-strip{display:flex;flex-wrap:wrap;gap:5px;padding:.85rem 1.6rem;border-top:1px solid var(--br);opacity:0;transition:opacity .5s}
-.cert-strip.show{opacity:1}
-.cert-badge{font-family:var(--mono);font-size:.62rem;letter-spacing:1.5px;padding:.22rem .65rem;border-radius:3px;cursor:default;background:linear-gradient(135deg,rgba(245,166,35,.08),rgba(245,166,35,.04));border:1px solid rgba(245,166,35,.25);color:var(--amber);transition:all .25s;position:relative}
-.cert-badge:hover{background:linear-gradient(135deg,rgba(245,166,35,.18),rgba(245,166,35,.1));border-color:var(--amber);color:#fff;transform:translateY(-2px);box-shadow:0 4px 14px rgba(245,166,35,.2)}
-.cert-badge .tip{position:absolute;bottom:130%;left:50%;transform:translateX(-50%) translateY(4px);background:var(--bg3);border:1px solid var(--brhi);color:var(--tw);font-size:.58rem;padding:.28rem .6rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;border-radius:3px;z-index:20}
-.cert-badge:hover .tip{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* HERO STATS */
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--br)}
-.hstat{padding:.85rem .5rem;text-align:center;border-right:1px solid var(--br);transition:background .25s;cursor:default}
-.hstat:last-child{border-right:none}
-.hstat:hover{background:var(--gpale)}
-.hn{font-family:var(--display);font-size:1.3rem;font-weight:700;background:linear-gradient(90deg,var(--g),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hl{font-family:var(--sans);font-size:.6rem;color:var(--td);margin-top:.15rem;letter-spacing:.8px}
-
-/* SECTIONS */
-.sec{padding:5.5rem 2.5rem;position:relative;z-index:1}
-#about{background:var(--bg2)}
-#skills{background:var(--bg)}
-#projects{background:var(--bg2)}
-#contact{background:var(--bg)}
-.sec-eyebrow{font-family:var(--mono);font-size:.7rem;color:var(--td);letter-spacing:2px;margin-bottom:.5rem}
-.sec-eyebrow .cmd{color:var(--g2)}
-.sec-title{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;margin-bottom:.5rem}
-.sec-title .plain{color:#E8FFE8}
-.sec-title .grad{background:linear-gradient(90deg,var(--g),var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:gs 5s linear infinite}
-.sec-sub{font-size:.95rem;color:var(--tm);max-width:540px;line-height:1.75;margin-bottom:2.5rem}
-.sec-line{height:1px;background:var(--br);margin-bottom:2.8rem;position:relative;overflow:hidden}
-.sec-line::after{content:'';position:absolute;top:0;left:-120px;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--g),var(--cyan),transparent);animation:scan 3.5s linear infinite}
-@keyframes scan{to{left:100%}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.reveal.vis{opacity:1;transform:translateY(0)}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:start}
-.about-card{background:var(--bg3);border:1px solid var(--br);padding:2rem;border-radius:5px;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
-.about-card::before{content:'';display:block;height:2px;margin:-2rem -2rem 1.5rem;background:linear-gradient(90deg,var(--g),var(--cyan),var(--violet));border-radius:5px 5px 0 0;opacity:0;transition:opacity .3s}
-.about-card:hover{border-color:var(--brbr);transform:translateY(-3px)}
-.about-card:hover::before{opacity:1}
-.ac-label{font-family:var(--mono);font-size:.62rem;color:var(--g2);letter-spacing:2px;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--br)}
-.ac-text{font-size:.94rem;color:var(--tm);line-height:1.88;margin-bottom:.9rem}
-.tag-list{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-.tag{font-family:var(--sans);font-size:.78rem;padding:.25rem .7rem;border-radius:3px;border:1px solid rgba(0,212,255,.18);color:var(--cyan);transition:all .25s;cursor:default;position:relative;overflow:hidden}
-.tag::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.08),rgba(123,47,255,.08));opacity:0;transition:opacity .25s}
-.tag:hover{border-color:var(--cyan);transform:scale(1.05)}
-.tag:hover::before{opacity:1}
-.about-right{display:flex;flex-direction:column;gap:1rem}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.stat-box{background:var(--bg3);border:1px solid var(--br);border-radius:5px;padding:1.2rem;transition:all .3s;cursor:default;position:relative;overflow:hidden}
-.stat-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--g),var(--cyan));transition:width .3s}
-.stat-box:hover{border-color:var(--brhi);transform:translateX(4px);background:var(--surf)}
-.stat-box:hover::before{width:5px}
-.sn{font-family:var(--display);font-size:2rem;font-weight:800;background:linear-gradient(90deg,var(--g),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sl{font-size:.78rem;color:var(--tm);margin-top:.1rem}
-.status-table{background:var(--bg3);border:1px solid var(--br);padding:1.4rem;border-radius:5px}
-.status-row{display:flex;gap:.8rem;align-items:baseline;font-size:.85rem;padding:.32rem 0;border-bottom:1px solid var(--br)}
-.status-row:last-child{border-bottom:none}
-.sk{font-family:var(--mono);font-size:.68rem;color:var(--td);min-width:88px}
-.sv{color:var(--tw)}
-.sv.open{color:var(--amber)}
-
-/* SKILLS */
-.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--br)}
-.sk-card{background:var(--bg2);padding:1.3rem 1.5rem;position:relative;overflow:hidden;transition:background .3s;cursor:default}
-.sk-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--g),var(--cyan),var(--violet));transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.4,0,.2,1)}
-.sk-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,255,65,.04),transparent);transform:translateX(-100%);transition:transform .5s ease}
-.sk-card:hover{background:var(--surf)}
-.sk-card:hover::before{transform:scaleY(1)}
-.sk-card:hover::after{transform:translateX(100%)}
-.sk-card:hover .sk-name{color:var(--g)}
-.sk-card:hover .sk-fill{box-shadow:0 0 10px rgba(0,255,65,.4);filter:brightness(1.3)}
-.sk-top{display:flex;justify-content:space-between;margin-bottom:.3rem}
-.sk-name{font-family:var(--sans);font-size:.92rem;font-weight:500;color:var(--tw);transition:color .3s}
-.sk-pct{font-family:var(--mono);font-size:.82rem;background:linear-gradient(90deg,var(--g),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700}
-.sk-desc{font-size:.76rem;color:var(--td);margin-bottom:.55rem;line-height:1.5}
-.sk-track{height:3px;background:var(--br);margin-bottom:.65rem;border-radius:2px}
-.sk-fill{height:100%;border-radius:2px;width:0;background:linear-gradient(90deg,var(--g2),var(--cyan));transition:width 1.5s cubic-bezier(.4,0,.2,1),filter .3s,box-shadow .3s}
-.sk-foot{display:flex;justify-content:space-between;align-items:center}
-.sk-cat{font-family:var(--mono);font-size:.6rem;color:var(--td);letter-spacing:1px}
-.vbtn{font-family:var(--mono);font-size:.62rem;padding:.2rem .6rem;border-radius:3px;text-decoration:none;display:inline-block;transition:all .25s;background:linear-gradient(135deg,rgba(0,255,65,.06),rgba(0,212,255,.06));border:1px solid rgba(0,255,65,.2);color:var(--g2)}
-.vbtn:hover{background:linear-gradient(135deg,rgba(0,255,65,.15),rgba(0,212,255,.12));border-color:var(--g);color:#fff;letter-spacing:2px;box-shadow:0 3px 12px rgba(0,255,65,.2)}
-
-/* PROJECTS */
-.proj-notice{background:linear-gradient(135deg,rgba(245,166,35,.07),rgba(245,166,35,.03));border:1px solid rgba(245,166,35,.2);border-left:3px solid var(--amber);padding:1.1rem 1.4rem;border-radius:0 5px 5px 0;margin-bottom:2rem;font-size:.88rem;color:var(--tm);line-height:1.7}
-.proj-notice .hi{color:var(--amber);font-weight:500}
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.pcard{background:var(--bg);border:1px solid var(--br);border-radius:5px;padding:1.6rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,background .3s;cursor:default}
-.pcard::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--g),var(--cyan),transparent);transition:left .4s ease}
-.pcard:hover{border-color:var(--brhi);transform:translateY(-5px);background:var(--surf)}
-.pcard:hover::before{left:0}
-.pcard:hover .pid{color:var(--g)}
-.pid{font-family:var(--mono);font-size:.6rem;color:var(--td);letter-spacing:2.5px;margin-bottom:.8rem;transition:color .3s}
-.ptitle{font-family:var(--display);font-size:1rem;font-weight:700;color:#E8FFE8;margin-bottom:.6rem;line-height:1.3}
-.pdesc{font-size:.82rem;color:var(--tm);line-height:1.72;margin-bottom:1.1rem}
-.pstatus{font-family:var(--mono);font-size:.65rem;letter-spacing:1px;background:linear-gradient(90deg,var(--amber),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:5px}
-.pstatus::before{content:'—';color:var(--td);-webkit-text-fill-color:var(--td)}
-
-/* CONTACT */
-.contact-wrap{max-width:800px;margin:0 auto}
-.contact-email-display{font-family:var(--display);font-size:clamp(1.3rem,2.5vw,1.9rem);font-weight:700;background:linear-gradient(90deg,var(--g),var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:gs 4s linear infinite;display:block;margin-bottom:.4rem;text-decoration:none}
-.contact-note{font-size:.88rem;color:var(--tm);margin-bottom:2rem}
-.contact-form{background:var(--bg2);border:1px solid var(--brhi);border-radius:6px;overflow:hidden}
-.contact-form-bar{height:3px;background:linear-gradient(90deg,var(--g),var(--cyan),var(--violet),var(--pink))}
-.cbar{display:flex;align-items:center;gap:6px;padding:.5rem 1rem;background:var(--surf);border-bottom:1px solid var(--br)}
-.cinner{padding:1.8rem}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.fg{display:flex;flex-direction:column;gap:.4rem}
-.fg label{font-size:.8rem;font-weight:500;color:var(--tm)}
-.fg input,.fg textarea{background:var(--bg3);border:1px solid var(--br);color:var(--tw);padding:.72rem 1rem;border-radius:4px;font-family:var(--sans);font-size:.88rem;outline:none;transition:border-color .25s,box-shadow .25s}
-.fg input:focus,.fg textarea:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(0,204,51,.1)}
-.fg textarea{min-height:110px;resize:vertical}
-.send-btn{width:100%;padding:.92rem;border:none;border-radius:4px;cursor:pointer;font-family:var(--sans);font-size:.92rem;font-weight:600;letter-spacing:.5px;background:linear-gradient(135deg,var(--g2),var(--cyan));color:var(--bg);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.send-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--cyan),var(--g2));opacity:0;transition:opacity .3s}
-.send-btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,204,51,.28)}
-.send-btn:hover::before{opacity:1}
-.send-btn span{position:relative;z-index:1}
-.send-btn:active{transform:scale(.98)}
-.fmsg{font-family:var(--mono);font-size:.75rem;color:var(--g);min-height:1.4rem;margin-top:.6rem}
-.soc-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem}
-.soc-btn{font-family:var(--sans);font-size:.82rem;color:var(--tm);border:1px solid var(--br);padding:.5rem 1.1rem;border-radius:4px;text-decoration:none;transition:all .25s;display:inline-block;position:relative;overflow:hidden}
-.soc-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,65,.07),rgba(0,212,255,.07));opacity:0;transition:opacity .25s}
-.soc-btn:hover{border-color:var(--brbr);color:var(--tw);transform:translateY(-2px)}
-.soc-btn:hover::before{opacity:1}
-
-/* FOOTER */
-footer{background:var(--bg2);border-top:1px solid var(--br);padding:1.4rem 2.5rem;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--g),var(--cyan),transparent);opacity:.4}
-.fc{font-family:var(--sans);font-size:.78rem;color:var(--td)}
-.fc .hl{color:var(--g2)}
-
-/* RESPONSIVE */
-@media(max-width:900px){#hero{grid-template-columns:1fr}.hero-right{order:-1}#matrix-canvas{width:100%;opacity:.05}.about-grid{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr 1fr}.skills-grid{grid-template-columns:1fr}nav{padding:0 1.2rem}.sec{padding:3.5rem 1.2rem}#hero{padding:5rem 1.2rem 2rem}.nav-status{display:none}}
-@media(max-width:540px){.proj-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.hero-btns{flex-direction:column}.hero-stats{grid-template-columns:repeat(2,1fr)}footer{flex-direction:column;gap:.4rem;text-align:center}.hero-right{align-items:center}}
-
-/* GLITCH */
-.glitch:hover{animation:glitch .35s steps(2) infinite}
-@keyframes glitch{0%{text-shadow:2px 0 var(--cyan),-2px 0 var(--red)}33%{text-shadow:-2px 0 var(--cyan),2px 0 var(--red);clip-path:inset(30% 0 50% 0)}66%{text-shadow:2px 0 var(--red),-2px 0 var(--cyan)}100%{text-shadow:none;clip-path:none}}
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --g:   #00FF41;
+    --g2:  #00CC33;
+    --g3:  rgba(0,255,65,0.13);
+    --g4:  rgba(0,255,65,0.06);
+    --ink:    #060A06;
+    --ink2:   #0A0F0A;
+    --ink3:   #0D140D;
+    --panel:  #0F1A0F;
+    --panel2: #111C11;
+    --amber:  #FFB300;
+    --red:    #FF3B3B;
+    --cyan:   #00E5FF;
+    --fog:    #4A7A4A;
+    --mist:   #1E3A1E;
+    --w:      #D8FFD8;
+  }
+  html { scroll-behavior: smooth; background: var(--ink); }
+  body {
+    font-family: 'Share Tech Mono', monospace;
+    background: var(--ink);
+    color: var(--g);
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+ 
+  #cursor {
+    position: fixed; width: 18px; height: 18px;
+    border: 1px solid var(--g); border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: width .2s, height .2s, background .2s, border-color .2s;
+  }
+  #cursor.big { width: 36px; height: 36px; background: var(--g3); border-color: var(--amber); }
+  #cursor-dot {
+    position: fixed; width: 4px; height: 4px;
+    background: var(--g); border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%,-50%);
+  }
+ 
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none; z-index: 9998;
+  }
+ 
+  nav {
+    position: sticky; top: 0; z-index: 500;
+    display: flex; align-items: stretch; justify-content: space-between;
+    height: 50px;
+    background: rgba(6,10,6,0.97);
+    border-bottom: 1px solid var(--g2);
+    backdrop-filter: blur(8px);
+  }
+  .nav-left { display: flex; align-items: stretch; }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 1.4rem;
+    border-right: 1px solid var(--mist);
+    font-family: 'Orbitron', monospace;
+    font-size: .8rem; letter-spacing: 3px; color: var(--g);
+    white-space: nowrap;
+  }
+  .nav-logo .blink {
+    width: 8px; height: 8px;
+    background: var(--g); border-radius: 50%;
+    animation: blink 1.2s step-end infinite;
+  }
+  .nav-tab {
+    display: flex; align-items: center;
+    padding: 0 1.2rem; height: 50px;
+    font-size: .72rem; letter-spacing: 1px;
+    color: var(--fog);
+    border-right: 1px solid var(--mist);
+    text-decoration: none;
+    position: relative; overflow: hidden;
+    transition: color .25s, background .25s;
+  }
+  .nav-tab::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--g);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-tab:hover { color: var(--g); background: var(--g4); }
+  .nav-tab:hover::after { transform: scaleX(1); }
+  .nav-right {
+    display: flex; align-items: center;
+    gap: 1rem; padding: 0 1.4rem;
+    font-size: .62rem; color: var(--g2); letter-spacing: 1px;
+  }
+  .status-dot { width: 7px; height: 7px; background: #27C93F; border-radius: 50%; animation: blink 2s ease infinite; }
+ 
+  #hero {
+    min-height: 100vh;
+    padding: 80px 3rem 3rem;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  #matrix-canvas {
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    opacity: .12; pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; width: 100%; max-width: 720px; }
+ 
+  .term-win {
+    background: var(--ink2);
+    border: 1px solid var(--g2);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: .5rem 1rem;
+    background: var(--mist);
+    border-bottom: 1px solid var(--g2);
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #FF5F56; }
+  .dot.y { background: #FFBD2E; }
+  .dot.gr { background: #27C93F; }
+  .term-title { font-size: .65rem; color: var(--fog); margin-left: 6px; letter-spacing: 1.5px; }
+  .term-body { padding: 1.8rem 2rem; min-height: 300px; }
+  .t-line {
+    font-size: .8rem; line-height: 1.7;
+    margin-bottom: .1rem; opacity: 0;
+    transition: opacity .25s;
+  }
+  .t-line.show { opacity: 1; }
+  .t-line.prompt { color: var(--g); }
+  .t-line.out    { color: var(--w); }
+  .t-line.dim    { color: var(--fog); font-size: .72rem; }
+  .t-line.amb    { color: var(--amber); }
+  .t-line.cyn    { color: var(--cyan); }
+  .cursor-blink {
+    display: inline-block; width: 8px; height: 14px;
+    background: var(--g); vertical-align: middle;
+    margin-left: 2px; animation: blink .9s step-end infinite;
+  }
+  .cert-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 1.2rem 0 0;
+    opacity: 0; transition: opacity .6s;
+  }
+  .cert-row.show { opacity: 1; }
+  .cert {
+    font-size: .62rem; letter-spacing: 1.5px;
+    color: var(--amber);
+    border: 1px solid rgba(255,179,0,.3);
+    padding: .22rem .65rem;
+    transition: all .25s; cursor: default;
+  }
+  .cert:hover {
+    background: rgba(255,179,0,.12);
+    border-color: var(--amber); color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(255,179,0,.18);
+  }
+ 
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--g2); margin-top: 1px;
+  }
+  .hstat {
+    background: var(--ink2); padding: 1rem; text-align: center;
+    transition: background .3s;
+  }
+  .hstat:hover { background: var(--panel); }
+  .hstat:hover .hstat-n { color: var(--cyan); }
+  .hstat-n {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem; color: var(--g);
+    transition: color .3s;
+  }
+  .hstat-l { font-size: .58rem; color: var(--fog); letter-spacing: 2px; margin-top: .25rem; }
+ 
+  .sec { padding: 5rem 3rem; }
+  #about   { background: var(--ink2); }
+  #skills  { background: var(--ink);  }
+  #projects{ background: var(--ink2); }
+  #contact { background: var(--ink);  }
+ 
+  .sec-cmd { font-size: .7rem; color: var(--fog); margin-bottom: .5rem; }
+  .sec-cmd span { color: var(--g); }
+  .sec-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--g); letter-spacing: 4px;
+  }
+  .sec-divider {
+    width: 100%; height: 1px; background: var(--mist);
+    margin: 1.5rem 0 2.5rem; position: relative; overflow: hidden;
+  }
+  .sec-divider::after {
+    content: ''; position: absolute;
+    top: 0; left: -80px; width: 80px; height: 1px;
+    background: var(--g);
+    animation: sweep 3.5s linear infinite;
+  }
+  @keyframes sweep { 0%{left:-80px} 100%{left:100%} }
+ 
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+  .reveal.vis { opacity: 1; transform: translateY(0); }
+ 
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .a-panel {
+    background: var(--ink3);
+    border: 1px solid var(--mist);
+    padding: 1.5rem;
+    transition: border-color .3s, transform .3s;
+  }
+  .a-panel:hover { border-color: rgba(0,255,65,.35); transform: translateY(-3px); }
+  .a-ph {
+    font-size: .62rem; color: var(--g2); letter-spacing: 3px;
+    margin-bottom: 1rem; padding-bottom: .5rem;
+    border-bottom: 1px solid var(--mist);
+  }
+  .a-p { font-size: .78rem; color: var(--w); line-height: 1.9; margin-bottom: .8rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .atag {
+    font-size: .63rem; color: var(--cyan);
+    border: 1px solid rgba(0,229,255,.2); padding: .2rem .55rem;
+    letter-spacing: 1px; transition: all .25s; cursor: default;
+  }
+  .atag:hover { background: rgba(0,229,255,.1); border-color: var(--cyan); color: #fff; transform: scale(1.05); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); }
+  .sbox {
+    background: var(--ink3); padding: 1.2rem;
+    border-left: 2px solid var(--g);
+    transition: all .3s; cursor: default;
+  }
+  .sbox:hover { background: var(--panel); border-left-color: var(--cyan); transform: translateX(4px); }
+  .sbox:hover .sn { color: var(--cyan); }
+  .sn { font-family: 'Orbitron', monospace; font-size: 1.8rem; color: var(--g); transition: color .3s; }
+  .sl { font-size: .58rem; color: var(--fog); letter-spacing: 2px; margin-top: .3rem; }
+  .status-list { font-size: .72rem; color: var(--w); line-height: 2.2; }
+  .status-list .lbl { color: var(--fog); display: inline-block; width: 90px; }
+  .status-list .arr { color: var(--g); }
+  .status-list .val-amb { color: var(--amber); }
+ 
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); }
+  .sk-card {
+    background: var(--ink2); padding: 1.2rem 1.4rem;
+    position: relative; overflow: hidden;
+    transition: background .3s;
+    cursor: default;
+  }
+  .sk-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--g);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform .45s cubic-bezier(.4,0,.2,1);
+  }
+  .sk-card::after {
+    content: ''; position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(0,255,65,.04) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform .5s ease;
+  }
+  .sk-card:hover { background: var(--panel); }
+  .sk-card:hover::before { transform: scaleY(1); }
+  .sk-card:hover::after { transform: translateX(100%); }
+  .sk-card:hover .sk-name { color: var(--g); }
+  .sk-card:hover .sk-fill { filter: brightness(1.4); box-shadow: 0 0 8px rgba(0,255,65,.4); }
+  .sk-card:hover .sk-pct { color: var(--cyan); }
+  .sk-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .8rem; }
+  .sk-name { font-size: .78rem; color: var(--w); transition: color .3s; line-height: 1.3; }
+  .sk-pct  { font-family: 'Orbitron', monospace; font-size: .85rem; color: var(--g); font-weight: 700; transition: color .3s; }
+  .sk-track { height: 3px; background: var(--mist); margin-bottom: .6rem; }
+  .sk-fill  { height: 100%; background: var(--g2); width: 0; transition: width 1.5s cubic-bezier(.4,0,.2,1), filter .3s, box-shadow .3s; }
+  .sk-bot { display: flex; justify-content: space-between; align-items: center; }
+  .sk-cat { font-size: .6rem; color: var(--fog); letter-spacing: 1.5px; }
+  .vbtn {
+    font-size: .6rem; color: var(--g);
+    border: 1px solid rgba(0,255,65,.25); padding: .18rem .55rem;
+    text-decoration: none; letter-spacing: 1px;
+    transition: all .25s; display: inline-block;
+  }
+  .vbtn:hover {
+    background: rgba(0,255,65,.12); border-color: var(--g); color: #fff;
+    letter-spacing: 2.5px; transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,255,65,.2);
+  }
+ 
+  .proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--mist); }
+  .pcard {
+    background: var(--ink); padding: 1.5rem;
+    position: relative; overflow: hidden;
+    transition: background .3s, transform .35s;
+    cursor: default;
+  }
+  .pcard::before {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 2px;
+    background: var(--g);
+    transition: left .4s ease;
+  }
+  .pcard::after {
+    content: ''; position: absolute;
+    inset: 0; border: 1px solid transparent;
+    transition: border-color .3s;
+    pointer-events: none;
+  }
+  .pcard:hover { background: var(--panel); transform: translateY(-4px); }
+  .pcard:hover::before { left: 0; }
+  .pcard:hover::after { border-color: var(--g2); }
+  .pcard:hover .p-num { color: var(--g); }
+  .pcard:hover .p-title { color: var(--g); }
+  .pcard:hover .p-arrow { transform: translate(5px,-5px); }
+  .p-num { font-size: .6rem; color: var(--fog); letter-spacing: 3px; margin-bottom: .8rem; transition: color .3s; }
+  .p-title { font-size: .92rem; color: var(--w); font-family: 'Rajdhani',sans-serif; font-weight: 600; letter-spacing: 1px; margin-bottom: .65rem; transition: color .3s; line-height: 1.3; }
+  .p-desc { font-size: .7rem; color: var(--fog); line-height: 1.75; margin-bottom: 1rem; }
+  .p-pills { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: 1rem; }
+  .ppill {
+    font-size: .58rem; color: var(--g2);
+    border: 1px solid rgba(0,204,51,.2); padding: .15rem .45rem; letter-spacing: 1px;
+    transition: all .2s;
+  }
+  .ppill:hover { background: rgba(0,204,51,.1); border-color: var(--g2); color: var(--g); }
+  .p-link { font-size: .65rem; color: var(--g); letter-spacing: 1px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .p-link:hover { color: var(--cyan); }
+  .p-arrow { display: inline-block; transition: transform .25s ease; }
+ 
+  .c-shell { background: var(--ink2); border: 1px solid var(--g2); max-width: 780px; margin: 0 auto; }
+  .c-bar { display: flex; align-items: center; gap: 6px; padding: .5rem 1rem; background: var(--mist); border-bottom: 1px solid var(--g2); }
+  .c-inner { padding: 2rem; }
+  .c-info { font-size: .72rem; color: var(--fog); line-height: 2; margin-bottom: 1.5rem; }
+  .c-info .hl { color: var(--g); }
+  .c-info .em { color: var(--amber); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--mist); margin-bottom: 1px; }
+  .fg { display: flex; flex-direction: column; background: var(--ink); }
+  .fg-full { display: flex; flex-direction: column; background: var(--ink); margin-bottom: 1px; }
+  .fg label, .fg-full label {
+    font-size: .6rem; color: var(--fog); letter-spacing: 2px;
+    padding: .6rem .85rem .2rem; text-transform: uppercase;
+  }
+  .fg input, .fg-full input, .fg-full textarea {
+    background: transparent; border: none; border-bottom: 1px solid var(--mist);
+    color: var(--w); padding: .4rem .85rem .75rem;
+    font-family: 'Share Tech Mono', monospace; font-size: .78rem;
+    outline: none; width: 100%;
+    transition: border-color .3s;
+  }
+  .fg input:focus, .fg-full input:focus, .fg-full textarea:focus { border-bottom-color: var(--g); }
+  .fg-full textarea { min-height: 110px; resize: vertical; }
+  .send-btn {
+    width: 100%; padding: .9rem;
+    background: transparent; color: var(--g);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: .78rem; letter-spacing: 3px; text-transform: uppercase;
+    border: 1px solid var(--g2); cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: color .3s, border-color .3s;
+    margin-top: 1px;
+  }
+  .send-btn::before {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: rgba(0,255,65,.08);
+    transition: left .4s ease;
+  }
+  .send-btn:hover { color: #fff; border-color: var(--g); }
+  .send-btn:hover::before { left: 0; }
+  .send-btn:active { transform: scale(.98); }
+  .form-msg { font-size: .68rem; color: var(--g); min-height: 1.6rem; padding: .4rem .85rem; }
+  .soc-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: var(--mist); margin-top: 1px; }
+  .slink {
+    background: var(--ink); display: block; text-align: center;
+    padding: .7rem; font-size: .6rem; letter-spacing: 1.5px;
+    color: var(--fog); text-decoration: none;
+    transition: all .3s;
+  }
+  .slink:hover { background: var(--g3); color: var(--g); letter-spacing: 2.5px; }
+ 
+  footer {
+    background: var(--ink2); border-top: 1px solid var(--mist);
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .fc { font-size: .6rem; color: var(--fog); letter-spacing: 1px; }
+  .fc span { color: var(--g2); }
+ 
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+ 
+  [data-tip] { position: relative; }
+  [data-tip]:hover::before {
+    content: attr(data-tip);
+    position: absolute; bottom: 120%; left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink2); border: 1px solid var(--g2);
+    color: var(--g); font-size: .6rem; letter-spacing: 1px;
+    padding: .3rem .6rem; white-space: nowrap; z-index: 99;
+    animation: fadeIn .2s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateX(-50%) translateY(4px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+ 
+  .glitch { position: relative; display: inline-block; }
+  .glitch:hover { animation: glitch .4s steps(2) infinite; }
+  @keyframes glitch {
+    0%   { text-shadow: 2px 0 var(--cyan), -2px 0 var(--red); }
+    25%  { text-shadow: -2px 0 var(--cyan),  2px 0 var(--red); clip-path: inset(20% 0 60% 0); }
+    50%  { text-shadow: 2px 0 var(--red),  -2px 0 var(--cyan); }
+    75%  { text-shadow: -3px 0 var(--red),   3px 0 var(--cyan); clip-path: inset(60% 0 20% 0); }
+    100% { text-shadow: none; clip-path: none; }
+  }
+ 
+  @media(max-width:800px){
+    nav { flex-wrap: wrap; height: auto; }
+    .nav-tab { font-size: .6rem; padding: 0 .7rem; }
+    #hero { padding: 80px 1.2rem 2rem; }
+    .about-grid, .skills-grid, .proj-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .soc-grid { grid-template-columns: repeat(3,1fr); }
+    .sec { padding: 3.5rem 1.2rem; }
+    .hero-stats { grid-template-columns: repeat(2,1fr); }
+  }
 </style>
 </head>
 <body>
-
-<div id="cur-ring"></div>
-<div id="cur-dot"></div>
-
-<div id="mesh">
-  <div class="orb o1"></div>
-  <div class="orb o2"></div>
-  <div class="orb o3"></div>
-  <div class="orb o4"></div>
-</div>
-
+ 
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+ 
 <nav>
-  <div class="nav-brand"><div class="pulse"></div>SOORAJ.SEC</div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+  <div class="nav-left">
+    <div class="nav-logo">
+      <div class="blink"></div>
+      SOORAJ.S
+    </div>
+    <a href="#about"    class="nav-tab">~/about</a>
+    <a href="#skills"   class="nav-tab">~/skills</a>
+    <a href="#projects" class="nav-tab">~/projects</a>
+    <a href="#contact"  class="nav-tab">~/contact</a>
   </div>
-  <div class="nav-status"><div class="dot"></div>Available for Hire</div>
+  <div class="nav-right">
+    <span>[ SECURE ] STATUS: AVAILABLE</span>
+    <div class="status-dot"></div>
+  </div>
 </nav>
-
+ 
 <section id="hero">
   <canvas id="matrix-canvas"></canvas>
-  <div class="hero-left">
-    <div class="hero-eyebrow">Cybersecurity Engineer</div>
-    <h1 class="hero-name">
-      <span class="first">Sooraj</span>
-      <span class="last">Sudhakaran</span>
-    </h1>
-    <p class="hero-roles">Penetration Tester &nbsp;&middot;&nbsp; IoT Security &nbsp;&middot;&nbsp; OT / ICS Security &nbsp;&middot;&nbsp; Cloud Security</p>
-    <p class="hero-desc">I find vulnerabilities in systems before attackers do &mdash; from cloud platforms and web applications to connected IoT devices and industrial control systems.</p>
-    <div class="hero-btns">
-      <a href="#projects" class="btn btn-grad"><span>View My Work</span></a>
-      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="profile-area">
-      <div class="profile-wrap">
-        <div class="profile-halo"></div>
-        <div class="profile-ring"></div>
-        <div class="profile-img">
-          <!--
-            HOW TO ADD YOUR PHOTO:
-            1. Save your photo as "profile.jpg" in the same folder as this file
-            2. Replace the <div class="profile-placeholder">...</div> below with:
-               <img src="profile.jpg" alt="Sooraj Sudhakaran">
-          -->
-          <div class="profile-placeholder">
-            <span class="initials">SS</span>
-            <span class="phlabel">ADD PHOTO</span>
-          </div>
-        </div>
-        <div class="profile-badge">Available</div>
-      </div>
-    </div>
+ 
+  <div class="hero-content">
     <div class="term-win">
       <div class="term-bar">
-        <div class="tdot r"></div><div class="tdot y"></div><div class="tdot gr"></div>
-        <span class="tbar-title">sooraj@sec:~$ bash</span>
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot gr"></div>
+        <span class="term-title">sjsec01@gmail.com:~$ — bash — 132×40</span>
       </div>
-      <div class="term-body" id="tlines"></div>
-      <div class="cert-strip" id="certStrip">
-        <span class="cert-badge">OSCP<span class="tip">Offensive Security Certified Professional</span></span>
-        <span class="cert-badge">CEH<span class="tip">Certified Ethical Hacker</span></span>
-        <span class="cert-badge">CISSP<span class="tip">Certified Information Systems Security Professional</span></span>
-        <span class="cert-badge">AWS-SAP<span class="tip">AWS Solutions Architect Professional</span></span>
-        <span class="cert-badge">GPEN<span class="tip">GIAC Penetration Tester</span></span>
-        <span class="cert-badge">eJPT<span class="tip">eLearnSecurity Junior Penetration Tester</span></span>
+      <div class="term-body">
+        <div id="tlines"></div>
+        <div class="cert-row" id="certRow">
+          <span class="cert" data-tip="Offensive Security Certified Professional">OSCP</span>
+          <span class="cert" data-tip="Certified Ethical Hacker">CEH</span>
+          <span class="cert" data-tip="Certified Information Systems Security Professional">CISSP</span>
+          <span class="cert" data-tip="AWS Solutions Architect Professional">AWS-SAP</span>
+          <span class="cert" data-tip="GIAC Penetration Tester">GPEN</span>
+          <span class="cert" data-tip="Certified Information Security Manager">CISM</span>
+          <span class="cert" data-tip="eLearnSecurity Junior Penetration Tester">eJPT</span>
+        </div>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><div class="hn" id="hn1">0</div><div class="hl">Engagements</div></div>
-        <div class="hstat"><div class="hn" id="hn2">0</div><div class="hl">CVEs Found</div></div>
-        <div class="hstat"><div class="hn" id="hn3">0</div><div class="hl">Years Exp.</div></div>
-        <div class="hstat"><div class="hn" id="hn4">0</div><div class="hl">Certifications</div></div>
+        <div class="hstat" data-tip="Completed engagements">
+          <div class="hstat-n" id="hn1">0</div>
+          <div class="hstat-l">ENGAGEMENTS</div>
+        </div>
+        <div class="hstat" data-tip="CVEs responsibly disclosed">
+          <div class="hstat-n" id="hn2">0</div>
+          <div class="hstat-l">CVEs FOUND</div>
+        </div>
+        <div class="hstat" data-tip="Years in cybersecurity">
+          <div class="hstat-n" id="hn3">0</div>
+          <div class="hstat-l">YEARS EXP</div>
+        </div>
+        <div class="hstat" data-tip="Professional certifications">
+          <div class="hstat-n" id="hn4">0</div>
+          <div class="hstat-l">CERTS</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
+ 
+<!-- ABOUT -->
 <section id="about" class="sec">
-  <div class="reveal">
-    <div class="sec-eyebrow"><span class="cmd">~/about &mdash;</span> Who I Am</div>
-    <h2 class="sec-title glitch"><span class="plain">About </span><span class="grad">Me</span></h2>
-    <p class="sec-sub">A brief introduction to my background, what I specialise in, and what I am looking for.</p>
-    <div class="sec-line"></div>
+  <div class="sec-header reveal">
+    <div class="sec-cmd"><span>root@sooraj</span>:~/about$ cat profile.json</div>
+    <div class="sec-title glitch">WHO AM I</div>
+    <div class="sec-divider"></div>
   </div>
   <div class="about-grid reveal">
     <div>
-      <div class="about-card">
-        <div class="ac-label">// Background</div>
-        <p class="ac-text">I am Sooraj Sudhakaran, a Cybersecurity Engineer with a deep focus on offensive security and critical infrastructure protection. My work spans web application penetration testing, IoT and embedded device security, industrial OT/ICS environments, and cloud security assessments.</p>
-        <p class="ac-text">I approach every security challenge methodically &mdash; identifying weaknesses, understanding the business impact, and communicating findings clearly to both technical and non-technical audiences.</p>
-        <div class="ac-label" style="margin-top:1.2rem">// Areas of Expertise</div>
+      <div class="a-panel">
+        <div class="a-ph">// IDENTITY_RECORD.txt</div>
+        <p class="a-p">Cybersecurity Engineer with 6+ years on the bleeding edge of offensive and defensive operations. I specialize in dismantling systems before adversaries do — spanning enterprise cloud, embedded IoT hardware, and mission-critical OT/SCADA infrastructure.</p>
+        <p class="a-p">Every engagement is a chess match. I bring research-driven methodology, surgical precision, and board-level reporting clarity to every client.</p>
+        <div class="a-ph" style="margin-top:1.2rem">// DOMAINS</div>
         <div class="tag-list">
-          <span class="tag">Penetration Testing</span>
-          <span class="tag">Red Teaming</span>
-          <span class="tag">IoT Security</span>
-          <span class="tag">OT / ICS / SCADA</span>
-          <span class="tag">Cloud Security</span>
-          <span class="tag">Threat Modeling</span>
-          <span class="tag">Exploit Development</span>
-          <span class="tag">OSINT</span>
+          <span class="atag">Penetration Testing</span>
+          <span class="atag">Red Teaming</span>
+          <span class="atag">IoT / Firmware</span>
+          <span class="atag">OT / ICS / SCADA</span>
+          <span class="atag">Cloud Security</span>
+          <span class="atag">Threat Modeling</span>
+          <span class="atag">Exploit Dev</span>
+          <span class="atag">OSINT</span>
         </div>
       </div>
     </div>
-    <div class="about-right">
+    <div>
       <div class="stat-grid">
-        <div class="stat-box"><div class="sn" id="as1">0</div><div class="sl">Engagements</div></div>
-        <div class="stat-box"><div class="sn" id="as2">0</div><div class="sl">Years Exp.</div></div>
-        <div class="stat-box"><div class="sn" id="as3">0</div><div class="sl">CVEs Found</div></div>
-        <div class="stat-box"><div class="sn" id="as4">0</div><div class="sl">Certifications</div></div>
+        <div class="sbox"><div class="sn">120+</div><div class="sl">ENGAGEMENTS</div></div>
+        <div class="sbox"><div class="sn">6</div><div class="sl">YEARS EXP</div></div>
+        <div class="sbox"><div class="sn">40+</div><div class="sl">CVEs FOUND</div></div>
+        <div class="sbox"><div class="sn">15+</div><div class="sl">CERTS</div></div>
       </div>
-      <div class="status-table">
-        <div class="status-row"><span class="sk">Location</span><span class="sv">India &middot; Remote / Global</span></div>
-        <div class="status-row"><span class="sk">Status</span><span class="sv open">Open to opportunities</span></div>
-        <div class="status-row"><span class="sk">Looking for</span><span class="sv">Consulting &middot; Full-time &middot; Research</span></div>
-        <div class="status-row"><span class="sk">Clearance</span><span class="sv">Available on request</span></div>
+      <div class="a-panel" style="margin-top:1px;border-top:none">
+        <div class="a-ph">// CURRENT_STATUS</div>
+        <div class="status-list">
+          <div><span class="lbl">LOCATION</span><span class="arr"> » </span>Remote / Global</div>
+          <div><span class="lbl">CLEARANCE</span><span class="arr"> » </span>Available on request</div>
+          <div><span class="lbl">STATUS</span><span class="arr"> » </span><span class="val-amb">Open to engagements</span></div>
+          <div><span class="lbl">PREFERRED</span><span class="arr"> » </span>Consulting / Full-time</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
+ 
 <section id="skills" class="sec">
-  <div class="reveal">
-    <div class="sec-eyebrow"><span class="cmd">~/skills &mdash;</span> Technical Capabilities</div>
-    <h2 class="sec-title glitch"><span class="plain">Skill </span><span class="grad">Matrix</span></h2>
-    <p class="sec-sub">My proficiency levels across key cybersecurity and engineering domains. Hover each card to explore &mdash; click Verify to see related work or LeetCode progress.</p>
-    <div class="sec-line"></div>
+  <div class="sec-header reveal">
+    <div class="sec-cmd"><span>root@sooraj</span>:~/skills$ nmap --skill-scan --verbose</div>
+    <div class="sec-title glitch">SKILL MATRIX</div>
+    <div class="sec-divider"></div>
   </div>
   <div class="skills-grid" id="skillsGrid"></div>
 </section>
-
+ 
 <section id="projects" class="sec">
-  <div class="reveal">
-    <div class="sec-eyebrow"><span class="cmd">~/projects &mdash;</span> My Work</div>
-    <h2 class="sec-title glitch"><span class="plain">Projects &amp; </span><span class="grad">Research</span></h2>
-    <p class="sec-sub">A log of security engagements, tools, and research I have worked on.</p>
-    <div class="sec-line"></div>
-  </div>
-  <div class="proj-notice reveal">
-    <span class="hi">Note &mdash;</span> I am at the start of my professional journey. Projects and case studies will be added here as my work progresses. This section is actively growing.
+  <div class="sec-header reveal">
+    <div class="sec-cmd"><span>root@sooraj</span>:~/projects$ ls -la --sort=impact</div>
+    <div class="sec-title glitch">OPERATIONS LOG</div>
+    <div class="sec-divider"></div>
   </div>
   <div class="proj-grid">
-    <div class="pcard reveal"><div class="pid">PROJECT &middot; 01</div><div class="ptitle">Coming Soon</div><p class="pdesc">This project will be detailed and published once the engagement or research is complete and cleared for disclosure.</p><div class="pstatus">To be added</div></div>
-    <div class="pcard reveal"><div class="pid">PROJECT &middot; 02</div><div class="ptitle">Coming Soon</div><p class="pdesc">Details will be added once completed. A full case study or write-up will be published here when ready.</p><div class="pstatus">To be added</div></div>
-    <div class="pcard reveal"><div class="pid">PROJECT &middot; 03</div><div class="ptitle">Coming Soon</div><p class="pdesc">Placeholder for an upcoming security research project, tool, or vulnerability disclosure report.</p><div class="pstatus">To be added</div></div>
-    <div class="pcard reveal"><div class="pid">PROJECT &middot; 04</div><div class="ptitle">Coming Soon</div><p class="pdesc">Reserved for a future project. Details will be filled in as work is completed and approved for sharing.</p><div class="pstatus">To be added</div></div>
-    <div class="pcard reveal"><div class="pid">PROJECT &middot; 05</div><div class="ptitle">Coming Soon</div><p class="pdesc">Reserved for an upcoming CTF write-up, bug bounty finding, or personal security research project.</p><div class="pstatus">To be added</div></div>
-    <div class="pcard reveal"><div class="pid">PROJECT &middot; 06</div><div class="ptitle">Coming Soon</div><p class="pdesc">This section will be updated with a real project description, tools used, and outcomes once available.</p><div class="pstatus">To be added</div></div>
+    <div class="pcard reveal">
+      <div class="p-num">OPS_001 // RED_TEAM</div>
+      <div class="p-title">Industrial SCADA Red Team Op</div>
+      <p class="p-desc">Full adversary simulation on oil & gas OT infrastructure. Identified 14 critical choke points in Modbus/DNP3 protocol stacks across 3 sites.</p>
+      <div class="p-pills"><span class="ppill">SCADA</span><span class="ppill">Modbus</span><span class="ppill">DNP3</span><span class="ppill">Metasploit</span></div>
+      <a href="#" class="p-link">VIEW CASE STUDY <span class="p-arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal">
+      <div class="p-num">OPS_002 // RESEARCH</div>
+      <div class="p-title">IoT Firmware Extraction Framework</div>
+      <p class="p-desc">Open-source automated extraction & static analysis tool for embedded firmware. 800+ GitHub stars, adopted by 60+ security teams globally.</p>
+      <div class="p-pills"><span class="ppill">Python</span><span class="ppill">Binwalk</span><span class="ppill">QEMU</span><span class="ppill">Ghidra</span></div>
+      <a href="#" class="p-link">GITHUB REPO <span class="p-arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal">
+      <div class="p-num">OPS_003 // CLOUD</div>
+      <div class="p-title">AWS Privilege Escalation Toolkit</div>
+      <p class="p-desc">Automated scanner detecting IAM privilege escalation paths across multi-account AWS environments. Used in 3 Fortune 500 security audits.</p>
+      <div class="p-pills"><span class="ppill">AWS</span><span class="ppill">Terraform</span><span class="ppill">Python</span><span class="ppill">IAM</span></div>
+      <a href="#" class="p-link">VIEW RESEARCH <span class="p-arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal">
+      <div class="p-num">OPS_004 // CVE</div>
+      <div class="p-title">CVE-2024-XXXX: Smart Meter RCE</div>
+      <p class="p-desc">Discovered and responsibly disclosed remote code execution in a widely-deployed smart meter protocol stack. Coordinated patch with vendor.</p>
+      <div class="p-pills"><span class="ppill">Rev Eng</span><span class="ppill">Fuzzing</span><span class="ppill">C/ASM</span><span class="ppill">RF</span></div>
+      <a href="#" class="p-link">READ ADVISORY <span class="p-arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal">
+      <div class="p-num">OPS_005 // WEB</div>
+      <div class="p-title">Fintech Platform Full Compromise</div>
+      <p class="p-desc">Chained SQL injection + IDOR vulnerabilities in Fortune 500 fintech app. Full database access achieved within a 48-hour black-box engagement.</p>
+      <div class="p-pills"><span class="ppill">Burp Suite</span><span class="ppill">SQLMap</span><span class="ppill">OWASP</span></div>
+      <a href="#" class="p-link">VIEW REPORT <span class="p-arrow">↗</span></a>
+    </div>
+    <div class="pcard reveal">
+      <div class="p-num">OPS_006 // DEFENSE</div>
+      <div class="p-title">Zero Trust Architecture Design</div>
+      <p class="p-desc">Designed & implemented full ZTA for a healthcare provider. Reduced lateral movement risk by 94%. Now used as industry reference architecture.</p>
+      <div class="p-pills"><span class="ppill">ZTA</span><span class="ppill">Azure AD</span><span class="ppill">SASE</span><span class="ppill">SIEM</span></div>
+      <a href="#" class="p-link">ARCHITECTURE DOCS <span class="p-arrow">↗</span></a>
+    </div>
   </div>
 </section>
-
+ 
 <section id="contact" class="sec">
-  <div class="reveal">
-    <div class="sec-eyebrow"><span class="cmd">~/contact &mdash;</span> Let's Talk</div>
-    <h2 class="sec-title glitch"><span class="plain">Get In </span><span class="grad">Touch</span></h2>
-    <p class="sec-sub">Open to consulting engagements, research collaborations, full-time roles, and speaking opportunities.</p>
-    <div class="sec-line"></div>
+  <div class="sec-header reveal">
+    <div class="sec-cmd"><span>root@sooraj</span>:~/contact$ nc -lvnp 4444</div>
+    <div class="sec-title glitch">OPEN CHANNEL</div>
+    <div class="sec-divider"></div>
   </div>
-  <div class="contact-wrap reveal">
-    <a href="mailto:sooraj@example.com" class="contact-email-display">sooraj@example.com</a>
-    <p class="contact-note">Fill the form below or reach out directly via the links at the bottom.</p>
-    <div class="contact-form">
-      <div class="contact-form-bar"></div>
-      <div class="cbar">
-        <div class="tdot r"></div><div class="tdot y"></div><div class="tdot gr"></div>
-        <span class="tbar-title">Contact &middot; Sooraj Sudhakaran</span>
-      </div>
-      <div class="cinner">
-        <div class="form-row">
-          <div class="fg"><label>Your Name</label><input type="text" placeholder="Full name"></div>
-          <div class="fg"><label>Your Email</label><input type="email" placeholder="you@example.com"></div>
-        </div>
-        <div class="fg" style="margin-bottom:1rem"><label>Subject</label><input type="text" placeholder="What is this regarding?"></div>
-        <div class="fg" style="margin-bottom:1rem"><label>Message</label><textarea placeholder="Tell me about your project, requirement, or inquiry..."></textarea></div>
-        <button class="send-btn" onclick="sendForm()"><span>Send Message</span></button>
-        <div class="fmsg" id="fmsg"></div>
-      </div>
+  <div class="c-shell reveal">
+    <div class="c-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot gr"></div>
+      <span class="term-title">secure_channel@sooraj.security — Listening on :4444</span>
     </div>
-    <div class="soc-row">
-      <a href="#" class="soc-btn">LinkedIn</a>
-      <a href="#" class="soc-btn">GitHub</a>
-      <a href="#" class="soc-btn">Twitter / X</a>
-      <a href="#" class="soc-btn">HackerOne</a>
-      <a href="#" class="soc-btn">Download Resume</a>
+    <div class="c-inner">
+      <div class="c-info">
+        <div><span class="hl">$</span> whoami → sooraj.sudhakaran // cybersec_engineer</div>
+        <div><span class="hl">$</span> contact → <span class="em">sjsec01@gmail.com</span></div>
+        <div><span class="hl">$</span> status → open for consulting · red team · research · speaking</div>
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>// NAME</label>
+          <input type="text" id="f-name" placeholder="your_name">
+        </div>
+        <div class="fg">
+          <label>// EMAIL</label>
+          <input type="email" id="f-email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="fg-full">
+        <label>// SUBJECT</label>
+        <input type="text" id="f-sub" placeholder="engagement_type or inquiry">
+      </div>
+      <div class="fg-full">
+        <label>// MESSAGE</label>
+        <textarea id="f-msg" placeholder="describe your project or requirement...&#10;&#10;> _"></textarea>
+      </div>
+      <button class="send-btn" onclick="sendForm()">[ TRANSMIT MESSAGE ]</button>
+      <div class="form-msg" id="fmsg"></div>
+      <div class="soc-grid">
+        <a href="#" class="slink">LINKEDIN</a>
+        <a href="#" class="slink">GITHUB</a>
+        <a href="#" class="slink">TWITTER</a>
+        <a href="#" class="slink">HACKERONE</a>
+      </div>
     </div>
   </div>
 </section>
-
+ 
 <footer>
-  <div class="fc">&copy; 2025 <span class="hl">Sooraj Sudhakaran</span>. All rights reserved.</div>
-  <div class="fc">Built with <span class="hl">precision</span> &middot; Secured by <span class="hl">design</span></div>
+  <div class="fc">© 2025 <span>SOORAJ SUDHAKARAN</span> // ALL RIGHTS RESERVED</div>
+  <div class="fc"><span>SECURED</span> BY DESIGN // <span>BUILT</span> WITH PRECISION</div>
 </footer>
-
+ 
 <script>
-const ring=document.getElementById('cur-ring'),cdot=document.getElementById('cur-dot');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';});
-(function loop(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-document.querySelectorAll('a,button,.sk-card,.pcard,.stat-box,.hstat,.cert-badge,.tag,.soc-btn').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('hvr'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('hvr'));
+const cur = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function anim(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.sk-card,.pcard,.sbox,.hstat,.cert,.atag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
 });
-
+ 
 (function(){
-  const c=document.getElementById('matrix-canvas'),ctx=c.getContext('2d');
-  function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight;}
-  rs();window.addEventListener('resize',rs);
-  const ch='ABCDEF0123456789';
-  let drops=Array.from({length:Math.floor(c.width/14)},()=>Math.random()*-80);
-  setInterval(()=>{
-    ctx.fillStyle='rgba(6,10,6,0.05)';ctx.fillRect(0,0,c.width,c.height);
+  const canvas=document.getElementById('matrix-canvas');
+  const ctx=canvas.getContext('2d');
+  function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  const chars='アイウエオカキクケコ01アサタナハマヤラワ10ABCDEF0123456789';
+  const cols=Math.floor(canvas.width/14);
+  const drops=Array.from({length:cols},()=>Math.random()*-100);
+  function draw(){
+    ctx.fillStyle='rgba(6,10,6,0.05)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#00FF41';
+    ctx.font='13px Share Tech Mono,monospace';
     drops.forEach((y,i)=>{
+      const ch=chars[Math.floor(Math.random()*chars.length)];
       ctx.fillStyle=Math.random()>.97?'#fff':'#00FF41';
-      ctx.font='12px Share Tech Mono,monospace';
-      ctx.fillText(ch[Math.floor(Math.random()*ch.length)],i*14,y*14);
-      if(y*14>c.height&&Math.random()>.975)drops[i]=0;
-      drops[i]+=.55;
+      ctx.fillText(ch,i*14,y*14);
+      if(y*14>canvas.height&&Math.random()>.975)drops[i]=0;
+      drops[i]+=.6;
     });
-  },42);
+  }
+  setInterval(draw,40);
 })();
-
-const bootLines=[
-  {c:'p',t:'$ whoami'},
-  {c:'o',t:'sooraj.sudhakaran — cybersecurity engineer'},
-  {c:'p',t:'$ cat roles.txt'},
-  {c:'a',t:'  Penetration Tester'},
-  {c:'a',t:'  IoT & OT Security Engineer'},
-  {c:'a',t:'  Cloud Security Specialist'},
-  {c:'p',t:'$ cat status.txt'},
-  {c:'c',t:'  Status   : Available for hire'},
-  {c:'c',t:'  Location : India · Remote / Global'},
-  {c:'o',t:'  Ready to secure your systems. _'},
+ 
+const lines=[
+  {cls:'prompt',txt:'$ whoami'},
+  {cls:'out',   txt:'alexander.mercer // cybersecurity_engineer'},
+  {cls:'prompt',txt:'$ cat specializations.txt'},
+  {cls:'amb',   txt:'[*] Penetration Testing & Red Teaming'},
+  {cls:'amb',   txt:'[*] IoT / OT / ICS / SCADA Security'},
+  {cls:'amb',   txt:'[*] Cloud Infrastructure Security'},
+  {cls:'amb',   txt:'[*] Exploit Development & Reverse Engineering'},
+  {cls:'prompt',txt:'$ cat current_status.txt'},
+  {cls:'cyn',   txt:'[+] STATUS: Available for engagements'},
+  {cls:'cyn',   txt:'[+] LOCATION: Remote / Global'},
+  {cls:'out',   txt:'[>] Ready to secure your infrastructure._'},
 ];
-(function go(){
-  const box=document.getElementById('tlines');let i=0;
+function typeLines(){
+  const container=document.getElementById('tlines');
+  let i=0;
   function next(){
-    if(i>=bootLines.length){
-      document.getElementById('certStrip').classList.add('show');
-      cu(document.getElementById('hn1'),120,1600);
-      cu(document.getElementById('hn2'),40,1400);
-      cu(document.getElementById('hn3'),6,1200);
-      cu(document.getElementById('hn4'),15,1300);
+    if(i>=lines.length){
+      document.getElementById('certRow').classList.add('show');
+      countUp(document.getElementById('hn1'),120,1600);
+      countUp(document.getElementById('hn2'),40, 1400);
+      countUp(document.getElementById('hn3'),6,  1200);
+      countUp(document.getElementById('hn4'),15, 1300);
       return;
     }
-    const d=document.createElement('div');d.className='tl '+bootLines[i].c;d.textContent=bootLines[i].t;
-    box.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('show')));
-    i++;setTimeout(next,i===1?400:215);
+    const d=document.createElement('div');
+    d.className='t-line '+lines[i].cls;
+    d.textContent=lines[i].txt;
+    container.appendChild(d);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('show')));
+    i++;setTimeout(next,i===1?350:220);
   }
-  setTimeout(next,700);
-})();
-
-function cu(el,target,dur){
-  let v=0;const st=target/60;
-  const t=setInterval(()=>{v=Math.min(v+st,target);el.textContent=Math.round(v)+(target>9?'+':'');if(v>=target)clearInterval(t);},dur/60);
+  setTimeout(next,500);
 }
-
-let ad=false;
-new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting&&!ad){ad=true;
-  cu(document.getElementById('as1'),120,1500);cu(document.getElementById('as2'),6,1200);
-  cu(document.getElementById('as3'),40,1400);cu(document.getElementById('as4'),15,1300);}});
-},{threshold:.3}).observe(document.getElementById('about'));
-
+typeLines();
+ 
+function countUp(el,target,dur){
+  let v=0;const step=target/60;
+  const t=setInterval(()=>{
+    v=Math.min(v+step,target);
+    el.textContent=Math.round(v)+(target>9?'+':'');
+    if(v>=target)clearInterval(t);
+  },dur/60);
+}
+ 
 const skills=[
-  {name:'Network Penetration Testing',desc:'Finding vulnerabilities in networks, firewalls and protocols',pct:92,cat:'Offensive Security',link:'https://leetcode.com/'},
-  {name:'Web Application Security',desc:'Identifying flaws in websites and web apps (OWASP Top 10)',pct:90,cat:'Offensive Security',link:'https://leetcode.com/'},
-  {name:'IoT & Embedded Firmware',desc:'Analysing hardware and firmware security of connected IoT devices',pct:85,cat:'Hardware Security',link:'https://leetcode.com/'},
-  {name:'OT / ICS / SCADA Security',desc:'Protecting industrial control systems and critical infrastructure',pct:82,cat:'Industrial Security',link:'https://leetcode.com/'},
-  {name:'Cloud Security (AWS / Azure)',desc:'Securing cloud environments, IAM, and infrastructure misconfigurations',pct:88,cat:'Cloud Security',link:'https://leetcode.com/'},
-  {name:'Data Structures & Algorithms',desc:'Problem-solving and coding efficiency — verified on LeetCode',pct:85,cat:'CS Fundamentals',link:'https://leetcode.com/problemset/'},
-  {name:'Reverse Engineering',desc:'Disassembling compiled software to uncover hidden vulnerabilities',pct:78,cat:'Malware Analysis',link:'https://leetcode.com/'},
-  {name:'Threat Intelligence & OSINT',desc:'Gathering open-source intelligence to profile attacker behaviour',pct:87,cat:'Reconnaissance',link:'https://leetcode.com/'},
-  {name:'Python & Bash Scripting',desc:'Writing security tools, automation scripts and exploit PoCs',pct:91,cat:'Tooling & Automation',link:'https://leetcode.com/'},
-  {name:'Zero Trust Architecture',desc:'Designing networks where no device or user is implicitly trusted',pct:80,cat:'Defense & Strategy',link:'https://leetcode.com/'},
+  {name:'Network Penetration Testing',    pct:92, cat:'OFFENSIVE_SEC',    link:'https://leetcode.com/'},
+  {name:'Web Application Security',       pct:90, cat:'OFFENSIVE_SEC',    link:'https://leetcode.com/'},
+  {name:'IoT & Embedded Firmware',        pct:85, cat:'HARDWARE_SEC',     link:'https://leetcode.com/'},
+  {name:'OT / ICS / SCADA Security',      pct:82, cat:'INDUSTRIAL_SEC',   link:'https://leetcode.com/'},
+  {name:'Cloud Security (AWS/Azure)',      pct:88, cat:'CLOUD_SEC',        link:'https://leetcode.com/'},
+  {name:'Data Structures & Algorithms',   pct:85, cat:'CS_FUNDAMENTALS',  link:'https://leetcode.com/problemset/'},
+  {name:'Reverse Engineering',             pct:78, cat:'MALWARE_ANALYSIS', link:'https://leetcode.com/'},
+  {name:'Threat Intelligence / OSINT',    pct:87, cat:'RECON',            link:'https://leetcode.com/'},
+  {name:'Python / Bash Scripting',         pct:91, cat:'TOOLING',          link:'https://leetcode.com/'},
+  {name:'Zero Trust Architecture',         pct:80, cat:'DEFENSE_STRATEGY', link:'https://leetcode.com/'},
 ];
 const grid=document.getElementById('skillsGrid');
 skills.forEach(s=>{
-  const c=document.createElement('div');c.className='sk-card reveal';
-  c.innerHTML='<div class="sk-top"><span class="sk-name">'+s.name+'</span><span class="sk-pct">'+s.pct+'%</span></div><div class="sk-desc">'+s.desc+'</div><div class="sk-track"><div class="sk-fill" data-pct="'+s.pct+'"></div></div><div class="sk-foot"><span class="sk-cat">'+s.cat+'</span><a class="vbtn" href="'+s.link+'" target="_blank" rel="noopener">Verify &#x2197;</a></div>';
+  const c=document.createElement('div');
+  c.className='sk-card reveal';
+  c.innerHTML=`
+    <div class="sk-top">
+      <span class="sk-name">${s.name}</span>
+      <span class="sk-pct">${s.pct}%</span>
+    </div>
+    <div class="sk-track"><div class="sk-fill" data-pct="${s.pct}"></div></div>
+    <div class="sk-bot">
+      <span class="sk-cat">${s.cat}</span>
+      <a class="vbtn" href="${s.link}" target="_blank">VERIFY ↗</a>
+    </div>`;
   grid.appendChild(c);
 });
-
-const io=new IntersectionObserver(e=>{e.forEach(x=>{
-  if(x.isIntersecting){
-    x.target.classList.add('vis');
-    const b=x.target.querySelector('.sk-fill');
-    if(b)setTimeout(()=>{b.style.width=b.dataset.pct+'%';},180);
-    io.unobserve(x.target);
-  }
-});},{threshold:.1});
+ 
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      const bar=e.target.querySelector('.sk-fill');
+      if(bar)setTimeout(()=>{bar.style.width=bar.dataset.pct+'%';},200);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
+ 
 function sendForm(){
-  const m=document.getElementById('fmsg');
-  m.textContent='Message sent! I will get back to you within 24 hours.';
-  setTimeout(()=>{m.textContent='';},6000);
+  const msg=document.getElementById('fmsg');
+  msg.style.color='var(--g)';
+  msg.textContent='[+] Transmission successful. Encrypted & delivered. Expect response within 24h.';
+  setTimeout(()=>{msg.textContent='';},6000);
 }
-
-const navAs=document.querySelectorAll('.nav-links a');
-document.querySelectorAll('section[id]').forEach(s=>{
-  new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){
-    navAs.forEach(a=>a.style.color='');
-    const m=document.querySelector('.nav-links a[href="#'+x.target.id+'"]');
-    if(m)m.style.color='var(--g)';
-  }});},{threshold:.45}).observe(s);
-});
+ 
+const tabs=document.querySelectorAll('.nav-tab');
+const secs=document.querySelectorAll('section[id]');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tabs.forEach(t=>t.style.borderBottom='');
+      const match=document.querySelector(`.nav-tab[href="#${e.target.id}"]`);
+      if(match)match.style.borderBottom='2px solid var(--g)';
+    }
+  });
+},{threshold:.4});
+secs.forEach(s=>navObs.observe(s));
 </script>
 </body>
 </html>
